@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Unimais Preparatório Militar | Santa Cruz, Rio de Janeiro</title>
+  <meta name="description" content="Aprovação nos concursos militares. ESA, EsPCEx, AFA, Escola Naval e mais. Curso presencial em Santa Cruz, Rio de Janeiro."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --verde:       #1a4a1a;
+      --verde-med:   #2d6e2d;
+      --verde-vivo:  #3a9e3a;
+      --verde-claro: #4dbe4d;
+      --preto:       #0a0a0a;
+      --grafite:     #111111;
+      --borda:       #1e3a1e;
+      --texto:       #e8f0e8;
+      --muted:       #7a9a7a;
+      --dourado:     #c8a84b;
+      --dourado-clr: #d4b55e;
+      --font-head:   'Oswald', sans-serif;
+      --font-body:   'Source Sans 3', sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--preto);
+      color: var(--texto);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2.5rem;
+      background: rgba(10,10,10,.0);
+      transition: background .4s, backdrop-filter .4s, border-color .4s;
+      border-bottom: 1px solid transparent;
+    }
+    nav.scrolled {
+      background: rgba(10,10,10,.93);
+      backdrop-filter: blur(14px);
+      border-bottom-color: var(--borda);
+    }
+    .logo-img { height: 50px; width: auto; object-fit: contain; }
+    .nav-cta {
+      background: var(--verde-vivo);
+      color: #fff;
+      font-family: var(--font-head);
+      font-size: .85rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      padding: .55rem 1.4rem;
+      border-radius: 3px;
+      text-decoration: none;
+      transition: background .2s;
+    }
+    .nav-cta:hover { background: var(--verde-claro); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* Foto real ocupando metade direita — estilo referência */
+    .hero-photo {
+      position: absolute;
+      top: 0; right: 0;
+      width: 58%;
+      height: 100%;
+      z-index: 0;
+    }
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+    /* Gradiente que funde a foto com o fundo escuro à esquerda */
+    .hero-photo::before {
+      content: '';
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(
+        90deg,
+        var(--preto) 0%,
+        rgba(10,10,10,.7) 35%,
+        rgba(10,10,10,.15) 65%,
+        rgba(10,10,10,.0) 100%
+      );
+    }
+    /* Gradiente bottom para legibilidade em mobile */
+    .hero-photo::after {
+      content: '';
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(
+        180deg,
+        transparent 50%,
+        rgba(10,10,10,.6) 100%
+      );
+    }
+
+    /* Fundo preto na metade esquerda */
+    .hero-left-bg {
+      position: absolute;
+      top: 0; left: 0;
+      width: 45%;
+      height: 100%;
+      background: var(--preto);
+      z-index: 0;
+    }
+
+    /* Listra dourada lateral */
+    .hero-stripe {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 5px;
+      background: linear-gradient(180deg, var(--dourado), var(--verde-vivo), var(--dourado));
+      z-index: 2;
+    }
+
+    /* Conteúdo do hero */
+    .hero-content {
+      position: relative; z-index: 3;
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 9rem 2.5rem 5rem;
+      display: grid;
+      grid-template-columns: 520px 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-text {}
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: .6rem;
+      background: rgba(200,168,75,.13);
+      border: 1px solid rgba(200,168,75,.35);
+      color: var(--dourado);
+      font-family: var(--font-head);
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      padding: .35rem 1rem;
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+      animation: fadeUp .6s ease both;
+    }
+    .hero-tag::before { content: "★"; }
+
+    h1 {
+      font-family: var(--font-head);
+      font-size: clamp(2.8rem, 4.5vw, 4.6rem);
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      margin-bottom: 1.4rem;
+      animation: fadeUp .6s .08s ease both;
+    }
+    h1 .destaque {
+      color: var(--verde-claro);
+      display: block;
+    }
+    h1 .dourado { color: var(--dourado); }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: rgba(232,240,232,.78);
+      max-width: 460px;
+      margin-bottom: 2rem;
+      font-weight: 300;
+      line-height: 1.75;
+      animation: fadeUp .6s .16s ease both;
+    }
+    .hero-concursos {
+      display: flex; flex-wrap: wrap; gap: .45rem;
+      margin-bottom: 2.5rem;
+      animation: fadeUp .6s .22s ease both;
+    }
+    .tag-c {
+      background: rgba(45,110,45,.22);
+      border: 1px solid rgba(45,110,45,.5);
+      color: var(--verde-claro);
+      font-family: var(--font-head);
+      font-size: .76rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      padding: .28rem .8rem;
+      border-radius: 2px;
+    }
+    .hero-btns {
+      display: flex; gap: .9rem; flex-wrap: wrap;
+      animation: fadeUp .6s .28s ease both;
+    }
+    .btn-green {
+      background: var(--verde-vivo);
+      color: #fff;
+      font-family: var(--font-head);
+      font-size: .92rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: .9rem 2rem;
+      border-radius: 3px;
+      text-decoration: none;
+      transition: background .2s, transform .15s;
+      display: inline-flex; align-items: center; gap: .5rem;
+    }
+    .btn-green:hover { background: var(--verde-claro); transform: translateY(-2px); }
+    .btn-wpp {
+      background: #25d366;
+      color: #fff;
+      font-family: var(--font-head);
+      font-size: .92rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: .9rem 2rem;
+      border-radius: 3px;
+      text-decoration: none;
+      transition: background .2s, transform .15s;
+      display: inline-flex; align-items: center; gap: .5rem;
+    }
+    .btn-wpp:hover { background: #1fb855; transform: translateY(-2px); }
+
+    /* FORM CARD */
+    .form-card {
+      background: rgba(12,16,12,.88);
+      border: 1px solid var(--borda);
+      border-top: 3px solid var(--dourado);
+      border-radius: 5px;
+      padding: 2rem 1.75rem;
+      backdrop-filter: blur(12px);
+      animation: fadeUp .7s .1s ease both;
+    }
+    .form-card h3 {
+      font-family: var(--font-head);
+      font-size: 1.2rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      margin-bottom: .35rem;
+      color: var(--dourado-clr);
+    }
+    .form-card > p { color: var(--muted); font-size: .855rem; margin-bottom: 1.3rem; }
+    .form-row { display: flex; flex-direction: column; gap: .72rem; }
+    input[type="text"], input[type="tel"], select {
+      width: 100%;
+      background: rgba(10,10,10,.75);
+      border: 1px solid var(--borda);
+      border-radius: 3px;
+      color: var(--texto);
+      font-family: var(--font-body);
+      font-size: .92rem;
+      padding: .72rem 1rem;
+      outline: none;
+      transition: border-color .2s;
+      appearance: none;
+    }
+    select option { background: #111511; }
+    input::placeholder { color: var(--muted); }
+    input:focus, select:focus { border-color: var(--dourado); }
+    .btn-form {
+      width: 100%;
+      background: var(--dourado);
+      color: var(--preto);
+      border: none;
+      border-radius: 3px;
+      font-family: var(--font-head);
+      font-size: .92rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: .88rem;
+      cursor: pointer;
+      margin-top: .2rem;
+      transition: background .2s, transform .15s;
+    }
+    .btn-form:hover { background: var(--dourado-clr); transform: translateY(-1px); }
+    .form-note { text-align: center; font-size: .74rem; color: var(--muted); margin-top: .7rem; }
+
+    /* ── NUMEROS ── */
+    .numeros {
+      background: var(--verde);
+      border-top: 1px solid var(--verde-med);
+      border-bottom: 1px solid var(--verde-med);
+      padding: 3.5rem 2.5rem;
+    }
+    .numeros-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      text-align: center;
+    }
+    .num-valor {
+      font-family: var(--font-head);
+      font-size: 3.2rem;
+      font-weight: 700;
+      color: var(--dourado);
+      line-height: 1;
+      margin-bottom: .35rem;
+    }
+    .num-label {
+      font-size: .8rem;
+      color: rgba(232,240,232,.72);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-weight: 600;
+    }
+
+    /* ── FOTOS ── */
+    .fotos {
+      padding: 6rem 2.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-label {
+      font-family: var(--font-head);
+      font-size: .76rem;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--verde-claro);
+      margin-bottom: .7rem;
+    }
+    h2 {
+      font-family: var(--font-head);
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .02em;
+      margin-bottom: 2.5rem;
+      line-height: 1.1;
+    }
+    h2 span { color: var(--dourado); }
+    .fotos-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      grid-template-rows: 290px 290px;
+      gap: 1rem;
+    }
+    .foto-item {
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+    }
+    .foto-item.tall { grid-row: 1 / 3; }
+    .foto-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .4s;
+      display: block;
+    }
+    .foto-item:hover img { transform: scale(1.04); }
+    .foto-caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: .85rem 1.1rem .8rem;
+      background: linear-gradient(transparent, rgba(0,0,0,.65));
+      font-family: var(--font-head);
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: rgba(232,240,232,.88);
+    }
+
+    /* ── CURSOS ── */
+    .cursos {
+      padding: 6rem 2.5rem;
+      background: var(--grafite);
+      border-top: 1px solid var(--borda);
+    }
+    .cursos-inner { max-width: 1100px; margin: 0 auto; }
+    .cursos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 1rem;
+    }
+    .curso-card {
+      background: var(--preto);
+      border: 1px solid var(--borda);
+      border-radius: 4px;
+      padding: 1.6rem;
+      text-align: center;
+      transition: border-color .2s, transform .2s;
+    }
+    .curso-card:hover { border-color: var(--verde-vivo); transform: translateY(-4px); }
+    .curso-icon { font-size: 1.5rem; margin-bottom: .7rem; }
+    .curso-card h3 {
+      font-family: var(--font-head);
+      font-size: 1.02rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      color: var(--verde-claro);
+      margin-bottom: .38rem;
+    }
+    .curso-card p { font-size: .8rem; color: var(--muted); line-height: 1.5; }
+
+    /* ── PORQUE ── */
+    .porque {
+      padding: 6rem 2.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .porque-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2.5rem;
+      margin-top: 3rem;
+    }
+    .pq-item { display: flex; gap: 1rem; align-items: flex-start; }
+    .pq-num {
+      font-family: var(--font-head);
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--borda);
+      line-height: 1;
+      min-width: 46px;
+    }
+    .pq-item h3 {
+      font-family: var(--font-head);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      margin-bottom: .38rem;
+    }
+    .pq-item p { font-size: .875rem; color: var(--muted); line-height: 1.65; }
+
+    /* ── DEPOIMENTOS ── */
+    .depoimentos {
+      padding: 6rem 2.5rem;
+      background: var(--grafite);
+      border-top: 1px solid var(--borda);
+    }
+    .depo-inner { max-width: 1100px; margin: 0 auto; }
+    .depo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .depo-card {
+      background: var(--preto);
+      border: 1px solid var(--borda);
+      border-left: 3px solid var(--verde-vivo);
+      border-radius: 4px;
+      padding: 1.75rem;
+      transition: border-left-color .2s;
+    }
+    .depo-card:hover { border-left-color: var(--dourado); }
+    .depo-texto {
+      font-size: .92rem;
+      color: var(--texto);
+      line-height: 1.65;
+      margin-bottom: 1.2rem;
+      font-style: italic;
+    }
+    .depo-autor { display: flex; align-items: center; gap: .75rem; }
+    .depo-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--verde);
+      display: grid; place-items: center;
+      font-family: var(--font-head);
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--verde-claro);
+      border: 2px solid var(--verde-med);
+      flex-shrink: 0;
+    }
+    .depo-nome {
+      font-family: var(--font-head);
+      font-size: .9rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+    }
+    .depo-concurso { font-size: .76rem; color: var(--dourado); font-weight: 600; margin-top: .15rem; }
+
+    /* ── LOCALIZAÇÃO ── */
+    .localizacao {
+      background: var(--verde);
+      border-top: 1px solid var(--verde-med);
+      padding: 5rem 2.5rem;
+      text-align: center;
+    }
+    .loc-inner { max-width: 600px; margin: 0 auto; }
+    .loc-inner > p { color: rgba(232,240,232,.75); margin-bottom: 2rem; font-size: 1rem; }
+    .loc-info {
+      display: flex; justify-content: center; gap: 2.5rem;
+      flex-wrap: wrap; margin-bottom: 2.5rem;
+    }
+    .loc-item .icon { font-size: 1.4rem; margin-bottom: .35rem; }
+    .loc-item strong {
+      display: block;
+      font-family: var(--font-head);
+      font-size: .92rem;
+      letter-spacing: .04em;
+      color: var(--verde-claro);
+    }
+    .loc-item span { font-size: .82rem; color: var(--muted); }
+
+    /* ── CTA FINAL ── */
+    .cta-final {
+      padding: 7rem 2.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-final::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(45,110,45,.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta-final p { color: var(--muted); font-size: 1rem; margin-bottom: 2.5rem; position: relative; z-index: 1; }
+    .cta-btns { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; position: relative; z-index: 1; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--grafite);
+      border-top: 1px solid var(--borda);
+      padding: 2.5rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    footer img { height: 40px; width: auto; opacity: .65; }
+    footer p { font-size: .8rem; color: var(--muted); }
+
+    /* ── WPP FLOAT ── */
+    .wpp-float {
+      position: fixed;
+      bottom: 1.75rem; right: 1.75rem; z-index: 200;
+      background: #25d366;
+      color: #fff;
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      display: grid; place-items: center;
+      font-size: 1.5rem;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(37,211,102,.4);
+      transition: transform .2s, box-shadow .2s;
+      animation: pulse-wpp 2.5s infinite;
+    }
+    .wpp-float:hover { transform: scale(1.1); box-shadow: 0 6px 30px rgba(37,211,102,.6); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse-wpp {
+      0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,.4); }
+      50%       { box-shadow: 0 4px 32px rgba(37,211,102,.7); }
+    }
+
+    /* ── RESPONSIVO ── */
+    @media (max-width: 900px) {
+      .hero-content { grid-template-columns: 1fr; padding-top: 8rem; }
+      .hero-photo { width: 100%; opacity: .35; }
+      .hero-left-bg { width: 100%; }
+      .hero-photo::before {
+        background: linear-gradient(180deg, rgba(10,10,10,.5) 0%, rgba(10,10,10,.85) 100%);
+      }
+      .numeros-inner { grid-template-columns: repeat(2, 1fr); }
+      .fotos-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+      .foto-item.tall { grid-row: auto; height: 260px; }
+      .foto-item { height: 220px; }
+      nav { padding: 1rem 1.5rem; }
+      footer { flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 500px) {
+      h1 { font-size: 2.5rem; }
+      .hero-content { padding: 7rem 1.5rem 4rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <img src="images/logo.png" alt="Unimais Preparatório" class="logo-img"/>
+  <a href="#contato" class="nav-cta">Quero me inscrever</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left-bg"></div>
+  <div class="hero-photo">
+    <img src="images/turma-flag.jpg" alt="Turma Unimais com bandeira do Brasil"/>
+  </div>
+  <div class="hero-stripe"></div>
+  <div class="hero-content">
+
+    <!-- TEXTO -->
+    <div class="hero-text">
+      <div class="hero-tag">Santa Cruz · Rio de Janeiro</div>
+      <h1>
+        Prepare-se para
+        <span class="destaque">ser aprovado.</span>
+        <span class="dourado">Seja militar.</span>
+      </h1>
+      <p class="hero-sub">
+        Metodologia especializada, instrutores dedicados e histórico de aprovações. O curso preparatório militar mais completo da Zona Oeste do Rio.
+      </p>
+      <div class="hero-concursos">
+        <span class="tag-c">ESA</span>
+        <span class="tag-c">EsPCEx</span>
+        <span class="tag-c">AFA</span>
+        <span class="tag-c">Escola Naval</span>
+        <span class="tag-c">Colégio Naval</span>
+        <span class="tag-c">EFOMM</span>
+        <span class="tag-c">Fuzileiros</span>
+        <span class="tag-c">Bombeiros</span>
+      </div>
+      <div class="hero-btns">
+        <a href="#contato" class="btn-green">📋 Garantir minha vaga</a>
+        <a href="https://wa.me/5521999999998" class="btn-wpp" target="_blank">💬 Falar no WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- FORM -->
+    <div class="form-card" id="contato">
+      <h3>Quero minha vaga</h3>
+      <p>Preencha e entraremos em contato hoje mesmo</p>
+      <div class="form-row" id="form-fields">
+        <input type="text" id="nome" placeholder="Seu nome completo"/>
+        <input type="tel" id="tel" placeholder="WhatsApp (com DDD)"/>
+        <select id="curso">
+          <option value="" disabled selected>Qual concurso você quer passar?</option>
+          <option>ESA — Escola de Sargentos das Armas</option>
+          <option>EsPCEx — Escola Preparatória de Cadetes</option>
+          <option>AFA — Academia da Força Aérea</option>
+          <option>Escola Naval</option>
+          <option>Colégio Naval</option>
+          <option>EFOMM</option>
+          <option>Corpo de Fuzileiros Navais</option>
+          <option>Bombeiros Militar</option>
+          <option>Outro / Não sei ainda</option>
+        </select>
+        <button class="btn-form" onclick="handleForm()">QUERO SER APROVADO →</button>
+      </div>
+      <div id="form-success" style="display:none; text-align:center; padding:1.5rem 0;">
+        <div style="font-size:2.5rem; margin-bottom:.75rem;">✅</div>
+        <div style="font-family:var(--font-head); font-size:1.2rem; color:var(--dourado-clr); margin-bottom:.5rem; letter-spacing:.04em;">RECEBEMOS SEU CONTATO!</div>
+        <p style="color:var(--muted); font-size:.875rem;">Nossa equipe entrará em contato pelo WhatsApp em breve.</p>
+      </div>
+      <p class="form-note">🔒 Seus dados não serão compartilhados</p>
+    </div>
+  </div>
+</section>
+
+<!-- NUMEROS -->
+<section class="numeros">
+  <div class="numeros-inner">
+    <div><div class="num-valor">500+</div><div class="num-label">Alunos aprovados</div></div>
+    <div><div class="num-valor">8+</div><div class="num-label">Anos de experiência</div></div>
+    <div><div class="num-valor">2</div><div class="num-label">Unidades em operação</div></div>
+    <div><div class="num-valor">10+</div><div class="num-label">Concursos preparados</div></div>
+  </div>
+</section>
+
+<!-- FOTOS -->
+<section class="fotos">
+  <p class="section-label">Conheça a Unimais</p>
+  <h2>Alunos reais. <span>Aprovações reais.</span></h2>
+  <div class="fotos-grid">
+    <div class="foto-item tall">
+      <img src="images/turma-praca.jpg" alt="Turma Unimais em formação na praça"/>
+      <div class="foto-caption">Treinamento físico</div>
+    </div>
+    <div class="foto-item">
+      <img src="images/sala.jpg" alt="Aula no curso Unimais"/>
+      <div class="foto-caption">Estrutura de aulas</div>
+    </div>
+    <div class="foto-item">
+      <img src="images/turma-flag.jpg" alt="Turma Unimais com bandeira do Brasil"/>
+      <div class="foto-caption">Nossa turma</div>
+    </div>
+  </div>
+</section>
+
+<!-- CURSOS -->
+<section class="cursos">
+  <div class="cursos-inner">
+    <p class="section-label">Nossos cursos</p>
+    <h2>Para qual concurso você <span>quer se preparar?</span></h2>
+    <div class="cursos-grid">
+      <div class="curso-card"><div class="curso-icon">🎖️</div><h3>ESA</h3><p>Escola de Sargentos das Armas — Exército Brasileiro</p></div>
+      <div class="curso-card"><div class="curso-icon">⚔️</div><h3>EsPCEx</h3><p>Escola Preparatória de Cadetes do Exército</p></div>
+      <div class="curso-card"><div class="curso-icon">✈️</div><h3>AFA</h3><p>Academia da Força Aérea Brasileira</p></div>
+      <div class="curso-card"><div class="curso-icon">⚓</div><h3>Escola Naval</h3><p>Academia Naval da Marinha do Brasil</p></div>
+      <div class="curso-card"><div class="curso-icon">🚢</div><h3>Colégio Naval</h3><p>Formação naval de nível médio</p></div>
+      <div class="curso-card"><div class="curso-icon">🔱</div><h3>Fuzileiros</h3><p>Corpo de Fuzileiros Navais</p></div>
+      <div class="curso-card"><div class="curso-icon">🔥</div><h3>Bombeiros</h3><p>Corpo de Bombeiros Militar do Rio</p></div>
+      <div class="curso-card"><div class="curso-icon">🎓</div><h3>EFOMM</h3><p>Escola de Formação de Oficiais da Marinha Mercante</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PORQUE -->
+<section class="porque">
+  <p class="section-label">Por que escolher a Unimais</p>
+  <h2>O que nos torna <span>diferentes</span></h2>
+  <div class="porque-grid">
+    <div class="pq-item"><div class="pq-num">01</div><div><h3>Foco total em militares</h3><p>Todo material, metodologia e instrutores são especializados exclusivamente em concursos militares.</p></div></div>
+    <div class="pq-item"><div class="pq-num">02</div><div><h3>Instrutores experientes</h3><p>Professores que conhecem de perto as exigências das Forças Armadas e preparam você da forma certa.</p></div></div>
+    <div class="pq-item"><div class="pq-num">03</div><div><h3>Zona Oeste, perto de você</h3><p>Em Santa Cruz há mais de 8 anos. Sem precisar se deslocar para o Centro.</p></div></div>
+    <div class="pq-item"><div class="pq-num">04</div><div><h3>Acompanhamento individual</h3><p>Turmas controladas para garantir atenção e suporte a cada aluno durante toda a preparação.</p></div></div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="depoimentos">
+  <div class="depo-inner">
+    <p class="section-label">Resultados reais</p>
+    <h2>Quem estudou na Unimais <span>foi aprovado</span></h2>
+    <div class="depo-grid">
+      <div class="depo-card">
+        <p class="depo-texto">"O curso me deu toda a base que eu precisava. A metodologia é focada, os professores sabem exatamente o que cai na prova e o suporte foi fundamental."</p>
+        <div class="depo-autor"><div class="depo-avatar">M</div><div><div class="depo-nome">Marcos V.</div><div class="depo-concurso">✅ Aprovado na ESA</div></div></div>
+      </div>
+      <div class="depo-card">
+        <p class="depo-texto">"Estudei em outros cursos antes e não passei. Na Unimais o diferencial foi o acompanhamento. Senti que os professores realmente queriam que eu passasse."</p>
+        <div class="depo-autor"><div class="depo-avatar">R</div><div><div class="depo-nome">Rafael S.</div><div class="depo-concurso">✅ Aprovado no Colégio Naval</div></div></div>
+      </div>
+      <div class="depo-card">
+        <p class="depo-texto">"Morava em Santa Cruz e não queria me deslocar para o Centro. A Unimais resolveu isso e ainda entregou uma preparação de altíssimo nível."</p>
+        <div class="depo-autor"><div class="depo-avatar">A</div><div><div class="depo-nome">Ana L.</div><div class="depo-concurso">✅ Aprovada na Escola Naval</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCALIZAÇÃO -->
+<section class="localizacao">
+  <div class="loc-inner">
+    <p class="section-label">Onde estamos</p>
+    <h2 style="margin-bottom:1rem;">Venha nos <span style="color:var(--dourado)">visitar</span></h2>
+    <p>Em Santa Cruz, Zona Oeste do Rio de Janeiro. Fácil acesso de transporte público.</p>
+    <div class="loc-info">
+      <div class="loc-item"><div class="icon">📍</div><strong>Santa Cruz</strong><span>Rio de Janeiro — RJ</span></div>
+      <div class="loc-item"><div class="icon">🕐</div><strong>Seg a Sáb</strong><span>7h às 22h</span></div>
+      <div class="loc-item"><div class="icon">📞</div><strong>(21) 99999-9999</strong><span>WhatsApp disponível</span></div>
+    </div>
+    <a href="https://wa.me/5521999999999" class="btn-green" target="_blank" style="display:inline-flex;">💬 Falar com a equipe</a>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <p class="section-label" style="position:relative;z-index:1;">Não perca mais tempo</p>
+  <h2 style="position:relative;z-index:1;margin-bottom:1rem;">Sua carreira militar começa <span>com uma decisão.</span></h2>
+  <p>As vagas são limitadas. Garanta sua inscrição e comece a se preparar com quem já aprovou centenas de alunos.</p>
+  <div class="cta-btns">
+    <a href="#contato" class="btn-green">📋 Garantir minha vaga</a>
+    <a href="https://wa.me/5521999999999" class="btn-wpp" target="_blank">💬 WhatsApp</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <img src="images/logo.png" alt="Unimais Preparatório"/>
+  <p>© 2025 Unimais Preparatório Militar. Santa Cruz, Rio de Janeiro.</p>
+  <p>Todos os direitos reservados.</p>
+</footer>
+
+<!-- WPP FLOAT -->
+<a href="https://wa.me/5521999999999" class="wpp-float" target="_blank" title="WhatsApp">💬</a>
+
+<script>
+  // Nav scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Form
+  function handleForm() {
+    const nome  = document.getElementById('nome').value.trim();
+    const tel   = document.getElementById('tel').value.trim();
+    const curso = document.getElementById('curso').value;
+    if (!nome || !tel || !curso) { alert('Por favor, preencha todos os campos.'); return; }
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'lead_captured', lead_nome: nome, lead_tel: tel, lead_curso: curso });
+    // fetch webhook n8n aqui quando configurado
+    document.getElementById('form-fields').style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+  }
+
+  // Scroll suave
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>
